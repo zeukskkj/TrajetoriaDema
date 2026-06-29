@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,6 +7,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
     <script>
         tailwind.config = {
             theme: {
@@ -15,135 +16,247 @@
                         sans: ['Inter', 'sans-serif'],
                     },
                     colors: {
-                        // Cores institucionais da RENAPSI baseadas em pesquisa (Azul marinho e Laranja/Amarelo)
                         renapsi: {
-                            blue: '#003366',      // Azul institucional escuro
-                            lightBlue: '#0055A4', // Azul mais claro para destaque
-                            orange: '#F29400',    // Laranja/Amarelo institucional
-                            bg: '#F8FAFC'
+                            blue: '#003366',
+                            lightBlue: '#0055A4',
+                            orange: '#F29400',
+                            bg: '#F0F4F8' // Fundo ligeiramente mais escuro para destacar os cards
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
                         }
                     }
                 }
             }
         }
     </script>
+
     <style>
-        /* Estilos para animação da timeline */
-        .timeline-item {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: all 0.6s ease-out;
+        /* Efeito de Gradiente Animado no Header */
+        .bg-animated-gradient {
+            background: linear-gradient(-45deg, #003366, #0055A4, #002244, #004488);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
         }
-        .timeline-item.visible {
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Partículas Flutuantes no Fundo (Background Shapes) */
+        .bg-shapes {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            overflow: hidden;
+            z-index: -1;
+            background-color: #F0F4F8;
+        }
+
+        .shape {
+            position: absolute;
+            display: block;
+            list-style: none;
+            width: 20px;
+            height: 20px;
+            background: rgba(0, 85, 164, 0.05); /* Azul clarinho e transparente */
+            animation: animateShape 25s linear infinite;
+            bottom: -150px;
+            border-radius: 50%;
+        }
+
+        .shape:nth-child(1) { left: 25%; width: 80px; height: 80px; animation-delay: 0s; }
+        .shape:nth-child(2) { left: 10%; width: 20px; height: 20px; animation-delay: 2s; animation-duration: 12s; }
+        .shape:nth-child(3) { left: 70%; width: 20px; height: 20px; animation-delay: 4s; }
+        .shape:nth-child(4) { left: 40%; width: 60px; height: 60px; animation-delay: 0s; animation-duration: 18s; }
+        .shape:nth-child(5) { left: 65%; width: 20px; height: 20px; animation-delay: 0s; }
+        .shape:nth-child(6) { left: 75%; width: 110px; height: 110px; animation-delay: 3s; background: rgba(242, 148, 0, 0.03); } /* Laranja muito suave */
+        .shape:nth-child(7) { left: 35%; width: 150px; height: 150px; animation-delay: 7s; }
+        .shape:nth-child(8) { left: 50%; width: 25px; height: 25px; animation-delay: 15s; animation-duration: 45s; }
+        .shape:nth-child(9) { left: 20%; width: 15px; height: 15px; animation-delay: 2s; animation-duration: 35s; background: rgba(242, 148, 0, 0.05);}
+        .shape:nth-child(10) { left: 85%; width: 150px; height: 150px; animation-delay: 0s; animation-duration: 11s; }
+
+        @keyframes animateShape {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; border-radius: 0; }
+            100% { transform: translateY(-1000px) rotate(720deg); opacity: 0; border-radius: 50%; }
+        }
+
+        /* Animações de Entrada (Scroll) */
+        .reveal-left, .reveal-right {
+            opacity: 0;
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal-left { transform: translateX(-50px); }
+        .reveal-right { transform: translateX(50px); }
+        
+        .reveal-left.active, .reveal-right.active {
             opacity: 1;
-            transform: translateY(0);
+            transform: translateX(0);
+        }
+
+        .icon-reveal {
+            opacity: 0;
+            transform: scale(0.5) rotate(-180deg);
+            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transition-delay: 0.3s;
+        }
+        .icon-reveal.active {
+            opacity: 1;
+            transform: scale(1) rotate(0);
+        }
+
+        /* Barra de progresso da linha do tempo */
+        #progress-line {
+            height: 0%;
+            transition: height 0.2s ease-out;
         }
     </style>
 </head>
-<body class="bg-renapsi-bg text-gray-800 antialiased font-sans">
+<body class="text-gray-800 antialiased font-sans relative">
+
+    <!-- Fundo Animado -->
+    <ul class="bg-shapes">
+        <li class="shape"></li><li class="shape"></li><li class="shape"></li><li class="shape"></li><li class="shape"></li>
+        <li class="shape"></li><li class="shape"></li><li class="shape"></li><li class="shape"></li><li class="shape"></li>
+    </ul>
 
     <!-- Hero Section -->
-    <header class="bg-gradient-to-r from-renapsi-blue to-renapsi-lightBlue text-white py-20 px-6 shadow-lg">
-        <div class="max-w-4xl mx-auto text-center">
-            <div class="w-32 h-32 mx-auto bg-white rounded-full flex items-center justify-center mb-6 shadow-xl overflow-hidden border-4 border-renapsi-orange">
-                <!-- Placeholder para a foto do usuário -->
-                <i class="fa-solid fa-user-tie text-5xl text-renapsi-blue"></i>
+    <header class="bg-animated-gradient text-white py-24 px-6 shadow-2xl relative overflow-hidden">
+        <!-- Overlay sutil -->
+        <div class="absolute inset-0 bg-black opacity-10"></div>
+        
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <div class="w-36 h-36 mx-auto bg-white rounded-full flex items-center justify-center mb-8 shadow-[0_0_30px_rgba(242,148,0,0.4)] overflow-hidden border-4 border-renapsi-orange animate-float">
+                <i class="fa-solid fa-user-tie text-6xl text-renapsi-blue"></i>
             </div>
-            <h1 class="text-4xl md:text-5xl font-bold mb-4 tracking-tight">Minha Trajetória Profissional</h1>
-            <h2 class="text-xl md:text-2xl font-light opacity-90 mb-6">Da Aprendizagem à Excelência na Demà - RENAPSI</h2>
-            <p class="max-w-2xl mx-auto text-lg opacity-80">
-                Uma jornada de resiliência, iniciada durante a pandemia, marcada por projetos de impacto nacional e constante evolução.
+            <h1 class="text-4xl md:text-6xl font-bold mb-4 tracking-tight drop-shadow-md">Minha Trajetória</h1>
+            <h2 class="text-xl md:text-3xl font-light opacity-95 mb-8 text-renapsi-orange drop-shadow-sm">Demà - RENAPSI</h2>
+            <p class="max-w-2xl mx-auto text-lg opacity-90 leading-relaxed bg-white/10 p-4 rounded-xl backdrop-blur-sm border border-white/20">
+                Uma jornada de resiliência, adaptação e crescimento constante, evoluindo do aprendizado à execução de processos estratégicos.
             </p>
+            
+            <a href="#timeline" class="inline-block mt-10 animate-bounce bg-white/20 hover:bg-white/30 text-white p-3 rounded-full transition-colors cursor-pointer backdrop-blur-sm border border-white/30">
+                <i class="fa-solid fa-arrow-down"></i>
+            </a>
         </div>
     </header>
 
     <!-- Timeline Section -->
-    <main class="max-w-5xl mx-auto py-16 px-4 sm:px-6 lg:px-8">
-        <h3 class="text-3xl font-bold text-center text-renapsi-blue mb-16">Linha do Tempo</h3>
+    <main id="timeline" class="max-w-6xl mx-auto py-24 px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="text-center mb-20">
+            <h3 class="text-4xl font-bold text-renapsi-blue inline-block relative">
+                Linha do Tempo
+                <div class="absolute -bottom-3 left-1/2 transform -translate-x-1/2 w-24 h-1 bg-renapsi-orange rounded-full"></div>
+            </h3>
+        </div>
         
-        <div class="relative border-l-4 border-renapsi-orange/30 ml-3 md:mx-auto md:w-full md:border-none">
+        <div class="relative ml-4 md:mx-auto md:w-full">
             
-            <!-- Linha central para Desktop -->
-            <div class="hidden md:block absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-renapsi-orange/30 rounded-full"></div>
+            <!-- Linha de fundo cinza clara -->
+            <div class="absolute left-0 md:left-1/2 transform md:-translate-x-1/2 w-1 h-full bg-gray-200 rounded-full"></div>
+            
+            <!-- Linha de Progresso animada (Laranja) -->
+            <div id="progress-line" class="absolute left-0 md:left-1/2 transform md:-translate-x-1/2 w-1 bg-gradient-to-b from-renapsi-orange to-renapsi-lightBlue rounded-full z-0"></div>
 
             <!-- 2021: O Início -->
-            <div class="timeline-item mb-12 relative flex items-center justify-between md:justify-normal w-full group">
+            <div class="timeline-row mb-16 relative flex flex-col md:flex-row items-center justify-between w-full group">
                 <div class="hidden md:block w-5/12"></div>
-                <div class="z-20 flex items-center justify-center bg-renapsi-orange w-10 h-10 rounded-full shadow-lg absolute -left-5 md:left-1/2 md:transform md:-translate-x-1/2 border-4 border-white transition duration-300 group-hover:scale-110">
-                    <i class="fa-solid fa-mask-face text-white text-sm"></i>
+                <!-- Ícone central -->
+                <div class="icon-reveal z-20 flex items-center justify-center bg-white w-14 h-14 rounded-full shadow-[0_0_15px_rgba(242,148,0,0.4)] absolute -left-[27px] md:left-1/2 md:transform md:-translate-x-1/2 border-4 border-renapsi-orange transition-transform duration-300 group-hover:scale-125">
+                    <i class="fa-solid fa-mask-face text-renapsi-orange text-xl"></i>
                 </div>
-                <div class="w-full pl-8 md:pl-0 md:w-5/12 ml-auto">
-                    <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-renapsi-orange hover:shadow-xl transition-shadow duration-300">
-                        <span class="text-renapsi-lightBlue font-bold text-sm uppercase tracking-wider">2021</span>
-                        <h4 class="text-xl font-bold text-gray-800 mt-1 mb-2">O Início Desafiador</h4>
-                        <p class="text-gray-600 mb-3">Iniciei como Jovem Aprendiz no Setor Educacional em meio à pandemia do Covid-19. O curso que duraria 10 dias se transformou em 3 meses intensos de EAD antes de poder atuar presencialmente.</p>
-                        <div class="flex flex-wrap gap-2 mt-3">
-                            <span class="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded-full"><i class="fa-solid fa-people-group mr-1"></i> Equipe pioneira: Chai, Paulo, Day, Luyane</span>
-                            <span class="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded-full"><i class="fa-solid fa-hands-holding-child mr-1"></i> Apoio à Gestora Marli</span>
+                <!-- Cartão -->
+                <div class="reveal-right w-full pl-8 md:pl-0 md:w-5/12 ml-auto">
+                    <div class="bg-white p-7 rounded-2xl shadow-lg border-b-4 border-transparent hover:border-renapsi-orange hover:-translate-y-2 transition-all duration-300 hover:shadow-[0_10px_20px_rgba(242,148,0,0.15)] relative">
+                        <div class="absolute -left-3 top-6 w-0 h-0 border-t-8 border-t-transparent border-r-[12px] border-r-white border-b-8 border-b-transparent md:hidden"></div>
+                        <div class="hidden md:block absolute -left-3 top-6 w-0 h-0 border-t-8 border-t-transparent border-r-[12px] border-r-white border-b-8 border-b-transparent"></div>
+                        
+                        <span class="inline-block bg-renapsi-orange/10 text-renapsi-orange font-bold text-xs uppercase tracking-wider px-3 py-1 rounded-full mb-3">2021</span>
+                        <h4 class="text-2xl font-bold text-gray-800 mb-3">O Início Desafiador</h4>
+                        <p class="text-gray-600 mb-4 leading-relaxed">Iniciei como Jovem Aprendiz no Setor Educacional em meio à pandemia. O curso inicial de 10 dias se transformou em 3 meses intensos de EAD antes do trabalho presencial.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-gray-50 text-gray-500 text-xs px-3 py-1.5 rounded-full border border-gray-100"><i class="fa-solid fa-users mr-1"></i> Equipe pioneira</span>
+                            <span class="bg-gray-50 text-gray-500 text-xs px-3 py-1.5 rounded-full border border-gray-100"><i class="fa-solid fa-hands-holding-child mr-1"></i> Apoio à Gestão</span>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- 2023: Novos Horizontes -->
-            <div class="timeline-item mb-12 relative flex items-center justify-between md:justify-normal w-full md:flex-row-reverse group">
+            <!-- 2023: Saída -->
+            <div class="timeline-row mb-16 relative flex flex-col md:flex-row-reverse items-center justify-between w-full group">
                 <div class="hidden md:block w-5/12"></div>
-                <div class="z-20 flex items-center justify-center bg-gray-500 w-10 h-10 rounded-full shadow-lg absolute -left-5 md:left-1/2 md:transform md:-translate-x-1/2 border-4 border-white transition duration-300 group-hover:scale-110">
-                    <i class="fa-solid fa-plane-departure text-white text-sm"></i>
+                <div class="icon-reveal z-20 flex items-center justify-center bg-white w-14 h-14 rounded-full shadow-lg absolute -left-[27px] md:left-1/2 md:transform md:-translate-x-1/2 border-4 border-gray-400 transition-transform duration-300 group-hover:scale-125">
+                    <i class="fa-solid fa-door-open text-gray-500 text-xl"></i>
                 </div>
-                <div class="w-full pl-8 md:pl-0 md:w-5/12 mr-auto text-left md:text-right">
-                    <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-gray-500 hover:shadow-xl transition-shadow duration-300">
-                        <span class="text-gray-500 font-bold text-sm uppercase tracking-wider">2023</span>
-                        <h4 class="text-xl font-bold text-gray-800 mt-1 mb-2">Buscando Novos Horizontes</h4>
-                        <p class="text-gray-600">Com o objetivo de expandir minha experiência profissional, pedi demissão do cargo de Jovem Aprendiz para aceitar um novo desafio em outra empresa, onde pude desenvolver novas habilidades e perspectivas no mercado.</p>
+                <div class="reveal-left w-full pl-8 md:pl-0 md:w-5/12 mr-auto md:text-right">
+                    <div class="bg-white p-7 rounded-2xl shadow-lg border-b-4 border-transparent hover:border-gray-400 hover:-translate-y-2 transition-all duration-300 hover:shadow-xl relative">
+                        <div class="hidden md:block absolute -right-3 top-6 w-0 h-0 border-t-8 border-t-transparent border-l-[12px] border-l-white border-b-8 border-b-transparent"></div>
+                        
+                        <span class="inline-block bg-gray-100 text-gray-500 font-bold text-xs uppercase tracking-wider px-3 py-1 rounded-full mb-3">2023</span>
+                        <h4 class="text-2xl font-bold text-gray-800 mb-3">Buscando Novos Horizontes</h4>
+                        <p class="text-gray-600 leading-relaxed">Em busca de expandir minha experiência profissional, pedi demissão do cargo de Jovem Aprendiz para aceitar um novo desafio em outra empresa, onde pude desenvolver novas perspectivas de mercado.</p>
                     </div>
                 </div>
             </div>
 
             <!-- 2025: O Retorno -->
-            <div class="timeline-item mb-12 relative flex items-center justify-between md:justify-normal w-full group">
+            <div class="timeline-row mb-16 relative flex flex-col md:flex-row items-center justify-between w-full group">
                 <div class="hidden md:block w-5/12"></div>
-                <div class="z-20 flex items-center justify-center bg-renapsi-blue w-10 h-10 rounded-full shadow-lg absolute -left-5 md:left-1/2 md:transform md:-translate-x-1/2 border-4 border-white transition duration-300 group-hover:scale-110">
-                    <i class="fa-solid fa-house-chimney-user text-white text-sm"></i>
+                <div class="icon-reveal z-20 flex items-center justify-center bg-white w-14 h-14 rounded-full shadow-[0_0_15px_rgba(0,51,102,0.4)] absolute -left-[27px] md:left-1/2 md:transform md:-translate-x-1/2 border-4 border-renapsi-blue transition-transform duration-300 group-hover:scale-125">
+                    <i class="fa-solid fa-house-chimney-user text-renapsi-blue text-xl"></i>
                 </div>
-                <div class="w-full pl-8 md:pl-0 md:w-5/12 ml-auto">
-                    <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-renapsi-blue hover:shadow-xl transition-shadow duration-300">
-                        <span class="text-renapsi-blue font-bold text-sm uppercase tracking-wider">2025 (Início)</span>
-                        <h4 class="text-xl font-bold text-gray-800 mt-1 mb-2">O Bom Filho à Casa Torna</h4>
-                        <p class="text-gray-600">Após enriquecer minha bagagem profissional, retornei à Demà - RENAPSI. Voltei não apenas com mais experiência, mas com uma visão mais madura e alinhada aos propósitos de transformação social da empresa.</p>
+                <div class="reveal-right w-full pl-8 md:pl-0 md:w-5/12 ml-auto">
+                    <div class="bg-white p-7 rounded-2xl shadow-lg border-b-4 border-transparent hover:border-renapsi-blue hover:-translate-y-2 transition-all duration-300 hover:shadow-[0_10px_20px_rgba(0,51,102,0.15)] relative">
+                        <div class="hidden md:block absolute -left-3 top-6 w-0 h-0 border-t-8 border-t-transparent border-r-[12px] border-r-white border-b-8 border-b-transparent"></div>
+                        
+                        <span class="inline-block bg-renapsi-blue/10 text-renapsi-blue font-bold text-xs uppercase tracking-wider px-3 py-1 rounded-full mb-3">2025</span>
+                        <h4 class="text-2xl font-bold text-gray-800 mb-3">O Bom Filho à Casa Torna</h4>
+                        <p class="text-gray-600 leading-relaxed">Após enriquecer minha bagagem, retornei à Demà - RENAPSI. Voltei com muito mais experiência, visão madura e totalmente alinhado aos propósitos de transformação da empresa.</p>
                     </div>
                 </div>
             </div>
 
             <!-- 2025: Conecta Jovem -->
-            <div class="timeline-item mb-12 relative flex items-center justify-between md:justify-normal w-full md:flex-row-reverse group">
+            <div class="timeline-row mb-16 relative flex flex-col md:flex-row-reverse items-center justify-between w-full group">
                 <div class="hidden md:block w-5/12"></div>
-                <div class="z-20 flex items-center justify-center bg-renapsi-lightBlue w-10 h-10 rounded-full shadow-lg absolute -left-5 md:left-1/2 md:transform md:-translate-x-1/2 border-4 border-white transition duration-300 group-hover:scale-110">
-                    <i class="fa-solid fa-lightbulb text-white text-sm"></i>
+                <div class="icon-reveal z-20 flex items-center justify-center bg-white w-14 h-14 rounded-full shadow-[0_0_15px_rgba(0,85,164,0.4)] absolute -left-[27px] md:left-1/2 md:transform md:-translate-x-1/2 border-4 border-renapsi-lightBlue transition-transform duration-300 group-hover:scale-125">
+                    <i class="fa-solid fa-lightbulb text-renapsi-lightBlue text-xl animate-pulse"></i>
                 </div>
-                <div class="w-full pl-8 md:pl-0 md:w-5/12 mr-auto text-left md:text-right">
-                    <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-renapsi-lightBlue hover:shadow-xl transition-shadow duration-300 relative overflow-hidden">
-                        <div class="absolute top-0 left-0 bg-yellow-400 text-yellow-900 text-xs font-bold px-3 py-1 rounded-br-lg shadow-sm md:left-auto md:right-0 md:rounded-br-none md:rounded-bl-lg">
-                            Destaque
+                <div class="reveal-left w-full pl-8 md:pl-0 md:w-5/12 mr-auto md:text-right">
+                    <div class="bg-white p-7 rounded-2xl shadow-lg border-b-4 border-transparent hover:border-renapsi-lightBlue hover:-translate-y-2 transition-all duration-300 hover:shadow-[0_10px_20px_rgba(0,85,164,0.15)] relative overflow-hidden">
+                        <div class="absolute top-0 right-0 bg-gradient-to-r from-yellow-400 to-renapsi-orange text-white text-xs font-bold px-4 py-1.5 rounded-bl-lg shadow-sm">
+                            <i class="fa-solid fa-star mr-1"></i> Destaque
                         </div>
-                        <span class="text-renapsi-lightBlue font-bold text-sm uppercase tracking-wider">2025 (Semestre Seguinte)</span>
-                        <h4 class="text-xl font-bold text-gray-800 mt-1 mb-2">Projeto Conecta Jovem</h4>
-                        <p class="text-gray-600">Participação decisiva no projeto Conecta Jovem. Foi um divisor de águas: me ajudou a entender meu verdadeiro potencial e onde me encaixo profissionalmente. O projeto obteve grande reconhecimento, tanto pelo setor de TI quanto a nível Nacional em toda a organização.</p>
+                        <div class="hidden md:block absolute -right-3 top-6 w-0 h-0 border-t-8 border-t-transparent border-l-[12px] border-l-white border-b-8 border-b-transparent"></div>
+                        
+                        <span class="inline-block bg-renapsi-lightBlue/10 text-renapsi-lightBlue font-bold text-xs uppercase tracking-wider px-3 py-1 rounded-full mb-3 mt-2">Ainda em 2025</span>
+                        <h4 class="text-2xl font-bold text-gray-800 mb-3">Projeto Conecta Jovem</h4>
+                        <p class="text-gray-600 leading-relaxed">Divisor de águas na minha carreira. O projeto me ajudou a entender meu verdadeiro potencial e onde me encaixo profissionalmente. Obtivemos grande reconhecimento da equipe de TI e em nível Nacional.</p>
                     </div>
                 </div>
             </div>
 
-            <!-- Atual: Aux Administrativo -->
-            <div class="timeline-item relative flex items-center justify-between md:justify-normal w-full group">
+            <!-- 2026: Atual -->
+            <div class="timeline-row relative flex flex-col md:flex-row items-center justify-between w-full group pb-10">
                 <div class="hidden md:block w-5/12"></div>
-                <div class="z-20 flex items-center justify-center bg-green-500 w-10 h-10 rounded-full shadow-lg absolute -left-5 md:left-1/2 md:transform md:-translate-x-1/2 border-4 border-white transition duration-300 group-hover:scale-110">
-                    <i class="fa-solid fa-briefcase text-white text-sm"></i>
+                <div class="icon-reveal z-20 flex items-center justify-center bg-white w-14 h-14 rounded-full shadow-[0_0_15px_rgba(16,185,129,0.4)] absolute -left-[27px] md:left-1/2 md:transform md:-translate-x-1/2 border-4 border-green-500 transition-transform duration-300 group-hover:scale-125">
+                    <i class="fa-solid fa-briefcase text-green-500 text-xl"></i>
                 </div>
-                <div class="w-full pl-8 md:pl-0 md:w-5/12 ml-auto">
-                    <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-green-500 hover:shadow-xl transition-shadow duration-300">
-                        <span class="text-green-500 font-bold text-sm uppercase tracking-wider">2026 - Presente</span>
-                        <h4 class="text-xl font-bold text-gray-800 mt-1 mb-2">Auxiliar Administrativo</h4>
-                        <p class="text-gray-600">Atuando como Auxiliar Administrativo, o mesmo cargo inicial, porém hoje opero com muito mais experiência, autonomia e domínio pleno de todas as minhas atividades e atribuições, contribuindo diretamente para a eficiência dos processos internos.</p>
+                <div class="reveal-right w-full pl-8 md:pl-0 md:w-5/12 ml-auto">
+                    <div class="bg-white p-7 rounded-2xl shadow-lg border-b-4 border-transparent hover:border-green-500 hover:-translate-y-2 transition-all duration-300 hover:shadow-[0_10px_20px_rgba(16,185,129,0.15)] relative">
+                        <div class="hidden md:block absolute -left-3 top-6 w-0 h-0 border-t-8 border-t-transparent border-r-[12px] border-r-white border-b-8 border-b-transparent"></div>
+                        
+                        <span class="inline-block bg-green-100 text-green-600 font-bold text-xs uppercase tracking-wider px-3 py-1 rounded-full mb-3">2026 - Presente</span>
+                        <h4 class="text-2xl font-bold text-gray-800 mb-3">Auxiliar Administrativo</h4>
+                        <p class="text-gray-600 leading-relaxed">Sigo no mesmo cargo em que iniciei, porém hoje com muito mais experiência, autonomia e domínio pleno de todas as minhas atividades e atribuições, entregando resultados consistentes.</p>
                     </div>
                 </div>
             </div>
@@ -152,33 +265,58 @@
     </main>
 
     <!-- Footer -->
-    <footer class="bg-gray-800 text-white text-center py-8 mt-12">
-        <p class="opacity-80">Desenvolvido com dedicação para celebrar uma trajetória de sucesso.</p>
+    <footer class="bg-renapsi-blue text-white text-center py-10 mt-12 relative z-10 border-t-4 border-renapsi-orange">
+        <div class="w-16 h-1 bg-white/20 mx-auto mb-6 rounded-full"></div>
+        <p class="opacity-90 font-light tracking-wide text-lg">Desenvolvido para celebrar uma trajetória de superação e conquistas.</p>
+        <p class="opacity-50 text-sm mt-2">© 2026</p>
     </footer>
 
-    <!-- Script para animação de scroll -->
+    <!-- Scripts de Animação -->
     <script>
         document.addEventListener("DOMContentLoaded", () => {
-            const items = document.querySelectorAll('.timeline-item');
             
+            // 1. Lógica do Intersection Observer para revelar os cards
             const observerOptions = {
                 root: null,
                 rootMargin: '0px',
-                threshold: 0.2
+                threshold: 0.15
             };
 
             const observer = new IntersectionObserver((entries, observer) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
-                        entry.target.classList.add('visible');
-                        // Descomente a linha abaixo se quiser que a animação ocorra apenas uma vez
-                        // observer.unobserve(entry.target);
+                        entry.target.classList.add('active');
                     }
                 });
             }, observerOptions);
 
-            items.forEach(item => {
-                observer.observe(item);
+            // Observar elementos que vêm da esquerda, direita e os ícones
+            document.querySelectorAll('.reveal-left, .reveal-right, .icon-reveal').forEach(el => {
+                observer.observe(el);
+            });
+
+            // 2. Lógica para desenhar a linha do tempo central conforme o scroll
+            const progressLine = document.getElementById('progress-line');
+            const timeline = document.getElementById('timeline');
+            
+            window.addEventListener('scroll', () => {
+                // Pega a posição do topo da seção da linha do tempo
+                const timelineRect = timeline.getBoundingClientRect();
+                const windowHeight = window.innerHeight;
+                
+                // Só começa a preencher quando a linha do tempo entra na tela
+                if (timelineRect.top < windowHeight) {
+                    // Calcula a porcentagem do scroll relativo à linha do tempo
+                    // Aumentamos o denominador para a linha não chegar ao fim rápido demais
+                    let scrollPercentage = ((windowHeight - timelineRect.top) / (timelineRect.height + windowHeight / 2)) * 100;
+                    
+                    // Limita entre 0 e 100%
+                    scrollPercentage = Math.max(0, Math.min(100, scrollPercentage));
+                    
+                    progressLine.style.height = `${scrollPercentage}%`;
+                } else {
+                    progressLine.style.height = '0%';
+                }
             });
         });
     </script>
