@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Trajetória | Demà - RENAPSI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        renapsi: {
+                            blue: '#004B87',
+                            lightBlue: '#0078D7',
+                            orange: '#F29F05',
+                            bg: '#F8FAFC'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estilos para animação da timeline */
+        .timeline-item {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease-out;
+        }
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-renapsi-bg text-gray-800 antialiased font-sans">
+
+    <!-- Hero Section -->
+    <header class="bg-gradient-to-r from-renapsi-blue to-renapsi-lightBlue text-white py-20 px-6 shadow-lg">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="w-32 h-32 mx-auto bg-white rounded-full flex items-center justify-center mb-6 shadow-xl overflow-hidden border-4 border-renapsi-orange">
+                <!-- Placeholder para a foto do usuário -->
+                <i class="fa-solid fa-user-tie text-5xl text-renapsi-blue"></i>
+            </div>
+            <h1 class="text-4xl md:text-5xl font-bold mb-4 tracking-tight">Minha Trajetória Profissional</h1>
+            <h2 class="text-xl md:text-2xl font-light opacity-90 mb-6">Da Aprendizagem à Excelência na Demà - RENAPSI</h2>
+            <p class="max-w-2xl mx-auto text-lg opacity-80">
+                Uma jornada de resiliência, iniciada durante a pandemia, marcada por projetos de impacto nacional e constante evolução.
+            </p>
+        </div>
+    </header>
+
+    <!-- Timeline Section -->
+    <main class="max-w-5xl mx-auto py-16 px-4 sm:px-6 lg:px-8">
+        <h3 class="text-3xl font-bold text-center text-renapsi-blue mb-16">Linha do Tempo</h3>
+        
+        <div class="relative border-l-4 border-renapsi-orange/30 ml-3 md:mx-auto md:w-full md:border-none">
+            
+            <!-- Linha central para Desktop -->
+            <div class="hidden md:block absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-renapsi-orange/30 rounded-full"></div>
+
+            <!-- 2021: O Início -->
+            <div class="timeline-item mb-12 relative flex items-center justify-between md:justify-normal w-full group">
+                <div class="hidden md:block w-5/12"></div>
+                <div class="z-20 flex items-center justify-center bg-renapsi-orange w-10 h-10 rounded-full shadow-lg absolute -left-5 md:left-1/2 md:transform md:-translate-x-1/2 border-4 border-white transition duration-300 group-hover:scale-110">
+                    <i class="fa-solid fa-mask-face text-white text-sm"></i>
+                </div>
+                <div class="w-full pl-8 md:pl-0 md:w-5/12 ml-auto">
+                    <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-renapsi-orange hover:shadow-xl transition-shadow duration-300">
+                        <span class="text-renapsi-lightBlue font-bold text-sm uppercase tracking-wider">2021</span>
+                        <h4 class="text-xl font-bold text-gray-800 mt-1 mb-2">O Início Desafiador</h4>
+                        <p class="text-gray-600 mb-3">Iniciei como aprendiz no Setor Educacional em meio à pandemia do Covid-19. O curso que duraria 10 dias se transformou em 3 meses intensos de EAD antes de poder atuar presencialmente.</p>
+                        <div class="flex flex-wrap gap-2 mt-3">
+                            <span class="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded-full"><i class="fa-solid fa-people-group mr-1"></i> Equipe pioneira: Chai, Paulo, Day, Luyane</span>
+                            <span class="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded-full"><i class="fa-solid fa-hands-holding-child mr-1"></i> Apoio à Gestora Marli</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gap / O Retorno -->
+            <div class="timeline-item mb-12 relative flex items-center justify-between md:justify-normal w-full md:flex-row-reverse group">
+                <div class="hidden md:block w-5/12"></div>
+                <div class="z-20 flex items-center justify-center bg-gray-300 w-10 h-10 rounded-full shadow-lg absolute -left-5 md:left-1/2 md:transform md:-translate-x-1/2 border-4 border-white transition duration-300 group-hover:scale-110">
+                    <i class="fa-solid fa-rotate-right text-gray-600 text-sm"></i>
+                </div>
+                <div class="w-full pl-8 md:pl-0 md:w-5/12 mr-auto text-left md:text-right">
+                    <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-gray-300 hover:shadow-xl transition-shadow duration-300">
+                        <span class="text-gray-500 font-bold text-sm uppercase tracking-wider">O Retorno</span>
+                        <h4 class="text-xl font-bold text-gray-800 mt-1 mb-2">De volta à Demà</h4>
+                        <p class="text-gray-600">Após um período adquirindo novas experiências e amadurecendo profissionalmente, retorno para a empresa com novos objetivos e uma visão mais ampla.</p>
+                        <p class="text-xs text-gray-400 mt-2 italic">(Aguardando mais detalhes sobre este período...)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2025: Conecta Jovem -->
+            <div class="timeline-item mb-12 relative flex items-center justify-between md:justify-normal w-full group">
+                <div class="hidden md:block w-5/12"></div>
+                <div class="z-20 flex items-center justify-center bg-renapsi-lightBlue w-10 h-10 rounded-full shadow-lg absolute -left-5 md:left-1/2 md:transform md:-translate-x-1/2 border-4 border-white transition duration-300 group-hover:scale-110">
+                    <i class="fa-solid fa-lightbulb text-white text-sm"></i>
+                </div>
+                <div class="w-full pl-8 md:pl-0 md:w-5/12 ml-auto">
+                    <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-renapsi-lightBlue hover:shadow-xl transition-shadow duration-300 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 bg-yellow-400 text-yellow-900 text-xs font-bold px-3 py-1 rounded-bl-lg shadow-sm">
+                            Destaque
+                        </div>
+                        <span class="text-renapsi-lightBlue font-bold text-sm uppercase tracking-wider">2025</span>
+                        <h4 class="text-xl font-bold text-gray-800 mt-1 mb-2">Projeto Conecta Jovem</h4>
+                        <p class="text-gray-600">Envolvimento direto e fundamental no projeto Conecta Jovem, alcançando uma marca incrível de reconhecimento tanto pelo setor de TI quanto a nível Nacional em toda a organização.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Atual: Aux Administrativo -->
+            <div class="timeline-item relative flex items-center justify-between md:justify-normal w-full md:flex-row-reverse group">
+                <div class="hidden md:block w-5/12"></div>
+                <div class="z-20 flex items-center justify-center bg-green-500 w-10 h-10 rounded-full shadow-lg absolute -left-5 md:left-1/2 md:transform md:-translate-x-1/2 border-4 border-white transition duration-300 group-hover:scale-110">
+                    <i class="fa-solid fa-briefcase text-white text-sm"></i>
+                </div>
+                <div class="w-full pl-8 md:pl-0 md:w-5/12 mr-auto text-left md:text-right">
+                    <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-green-500 hover:shadow-xl transition-shadow duration-300">
+                        <span class="text-green-500 font-bold text-sm uppercase tracking-wider">Presente</span>
+                        <h4 class="text-xl font-bold text-gray-800 mt-1 mb-2">Auxiliar Administrativo</h4>
+                        <p class="text-gray-600">Atuando na linha de frente administrativa, aplicando todo o conhecimento adquirido ao longo da jornada para garantir a eficiência e excelência nos processos internos da Demà - RENAPSI.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white text-center py-8 mt-12">
+        <p class="opacity-80">Desenvolvido com dedicação para celebrar uma trajetória de sucesso.</p>
+    </footer>
+
+    <!-- Script para animação de scroll -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const items = document.querySelectorAll('.timeline-item');
+            
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.2
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        // Descomente a linha abaixo se quiser que a animação ocorra apenas uma vez
+                        // observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            items.forEach(item => {
+                observer.observe(item);
+            });
+        });
+    </script>
+</body>
+</html>
